@@ -11,7 +11,7 @@ import java.sql.DriverManager;
  */
 public class CreateConnection {
 	final private static String url = "jdbc:mysql://localhost:3306/employee";
-	final private static String password = "prathamesh";
+	final private static String password = "password";
 	final private static String username = "root";
 	private static Connection con;
 
