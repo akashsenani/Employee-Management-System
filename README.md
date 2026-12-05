@@ -1,53 +1,146 @@
-# Employee Management System In Java Swing
+# Employee Management System
 
-![GitHub repo size](https://img.shields.io/github/repo-size/prathameshdhande22/Employee-Management-System?color=brown&logo=github&style=flat-square) &nbsp;
-![IDE](https://img.shields.io/badge/IDE-Eclipse%202022--12-yellowgreen?logo=eclipse&style=flat-square) &nbsp;
-![Language](https://img.shields.io/badge/Language-Java-blue?logo=java&style=flat-square) &nbsp;
-![GitHub](https://img.shields.io/github/license/Prathameshdhande22/Employee-Management-System?logo=github)
+![Java](https://img.shields.io/badge/Java-11%2B-blue?logo=java)
+![MySQL](https://img.shields.io/badge/Database-MySQL-orange?logo=mysql)
+![JDBC](https://img.shields.io/badge/Connectivity-JDBC-green)
+![GUI](https://img.shields.io/badge/GUI-Java%20Swing-blueviolet)
 
-This is a Java Swing application for managing employee information. This project was created using JDK 17 and Eclipse 2022-12.
+A desktop-based Employee Management System developed using Java Swing and MySQL. The application provides a graphical interface to manage employee information, perform database operations, search employee records, and validate user inputs.
 
-It has the following functionalities:
+## Features
 
-**Add employee:** Allows you to add a new employee to the system by entering their personal and employment details. <br/>
-**Delete employee:** Allows you to delete an existing employee from the system. <br/>
-**Update employee:** Allows you to update the personal and employment details of an existing employee. <br/>
-**Display employee:** Shows a list of all employees in a JTable, with their personal and employment details.
+- **Add Employee:** Add new employees with personal and employment details.
+- **Delete Employee:** Remove existing employee records from the database.
+- **Update Employee:** Modify employee information.
+- **Display Employees:** View employee records in a JTable.
+- **Search Employees:** Search employee records using Employee ID or name.
+- **Input Validation:** Validate mandatory fields, employee names, and salary inputs before database operations.
+- **Database Connectivity:** Connect to MySQL using JDBC.
+- **SQL Operations:** Perform CRUD operations using SQL queries and PreparedStatement.
 
-# Classes :
+## Technologies Used
 
-The application consists of the following classes:
+- Java
+- Java Swing
+- JDBC (Java Database Connectivity)
+- MySQL
+- SQL
+- MySQL Connector/J
+- VS Code / Eclipse
 
-**CreateConnection:** This class is responsible for establishing a connection with a database using JDBC. Edit the CreateConnection.java file to provide your database details. <br/>
-**Operations:** This class contains methods for inserting, deleting, and updating employee records in the database. <br/>
-**Query:** This class contains methods for retrieving employee records from the database. <br/>
-**Windows:** This is the main GUI class, which handles user interactions and displays the employee information in a JTable. <br/>
-**Employee:** This class stores the personal and employment details of a single employee. <br/>
+## Project Structure
 
-# Prerequisites
+```text
+Employee-Management-System/
+│
+├── src/
+│   └── project/
+│       ├── CreateConnection.java
+│       ├── Employee.java
+│       ├── Operations.java
+│       ├── Query.java
+│       └── Window.java
+│
+├── Resources/
+│   ├── Script.sql
+│   └── mysql-connector-java-8.0.30.jar
+│
+├── .gitignore
+└── README.md
+```
 
-**MySQL database:** The application uses a MySQL database to store employee records. The SQL script in [Resources/Script.sql](Resources/Script.sql) creates the required database, tables, and function.
+## Class Description
 
-**MySQL Connector library:** Add the MySQL connector JAR file from [Resources](Resources) to your project classpath or IDE libraries. This library is required to establish a connection with the MySQL database using JDBC.
+| Class | Responsibility |
+|---|---|
+| `CreateConnection.java` | Establishes a connection to MySQL using JDBC. |
+| `Employee.java` | Represents employee information using Java objects. |
+| `Operations.java` | Handles database operations such as adding, deleting, updating, displaying and searching employees. |
+| `Query.java` | Stores SQL queries used by the application. |
+| `Window.java` | Implements the Java Swing GUI and handles user interactions. |
 
-# How to run the application :
+## Database Setup
 
-1. Clone the repository to your local machine.
-2. Open the project in an IDE such as Eclipse or IntelliJ.
-3. Start MySQL and import the SQL script from [Resources/Script.sql](Resources/Script.sql) to create the database schema.
-4. If you are using a locally installed MySQL server, make sure the MySQL service is running and that you have created the database and tables either by importing the script or by running the SQL manually.
-5. Open the database connection class and update the URL, username, and password to match your local MySQL setup.
-6. Add the connector JAR from [Resources](Resources) to your project libraries or classpath.
-7. Build and run the main Java class from your IDE.
-8. The application will open in a new window. Follow the prompts to add, delete, update, or display employees.
+The application uses MySQL to store employee records.
 
-# Demo :
+The SQL script located at `Resources/Script.sql` creates the required database schema, tables, and database function.
 
-Demo Of this Project is Uploaded on Youtube. <br/>
-Click Here 👉 [Youtube Link](https://youtu.be/8Mv5mN37nJM)
+### Prerequisites
 
-## Note :
+- JDK 11 or later
+- MySQL Server
+- MySQL Workbench (recommended)
+- MySQL Connector/J
 
-This application is just a basic example of how to build an employee management system using Java Swing. You can modify and expand upon the code to add additional features and functionality as needed.
+### Installation and Execution
 
-## Author : Prathamesh Dhande
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/akashsenani/Employee-Management-System.git
+```
+
+**2. Open the project**
+
+Open the project folder in VS Code, Eclipse, or another Java IDE.
+
+**3. Configure MySQL**
+
+- Start your MySQL server.
+- Open MySQL Workbench.
+- Execute `Resources/Script.sql`.
+- Verify that the `employee` database and required tables have been created.
+
+**4. Configure database credentials**
+
+The application reads database credentials from environment variables.
+
+In Windows PowerShell:
+
+```powershell
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your_mysql_password"
+```
+
+Set these variables in the terminal session from which you launch the application.
+
+**5. Compile the application**
+
+For Java 11:
+
+```powershell
+javac --release 11 -cp "Resources\mysql-connector-java-8.0.30.jar" -d bin src\project\*.java
+```
+
+**6. Run the application**
+
+```powershell
+java -cp "bin;Resources\mysql-connector-java-8.0.30.jar" project.Window
+```
+
+The Employee Management System GUI will open, allowing you to manage employee records.
+
+## Key Learning Outcomes
+
+- Implementing Object-Oriented Programming concepts in Java.
+- Developing desktop applications using Java Swing.
+- Establishing database connectivity using JDBC.
+- Performing CRUD operations with MySQL.
+- Using PreparedStatement for parameterized SQL queries.
+- Implementing SQL JOIN operations.
+- Handling exceptions and validating user inputs.
+- Implementing employee search functionality.
+
+## Project Origin
+
+This project is an adapted and extended version of an existing Employee Management System. It includes additional functionality and modifications made during development.
+
+Original repository: https://github.com/PrathameshDhande22/Employee-Management-System
+
+Please refer to the original repository's applicable licence and attribution requirements.
+
+## Maintainer
+
+**Akash Kumar Senani**
+
+GitHub: https://github.com/akashsenani
