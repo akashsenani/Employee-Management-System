@@ -1,6 +1,6 @@
-/bin/
-.settings/*
 
-.idea/*
-src/out/*
-src/.idea/*
+*.class
+bin/
+.vscode/
+.idea/
+.DS_Store

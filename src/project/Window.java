@@ -38,6 +38,7 @@ public class Window {
 	private JTextField lnametxt;
 	private JTextField salarytxt;
 	private JTextField addresstxt;
+	private JTextField searchtxt;
 	private JScrollPane scrollbar;
 	private DefaultTableModel dm;
 	@SuppressWarnings("rawtypes")
@@ -129,8 +130,77 @@ public class Window {
 				setTexts();
 			}
 		});
-		scrollbar = new JScrollPane(table);
-		scrollbar.setBounds(440, 89, 531, 540);
+		// Search text field
+searchtxt = new JTextField();
+searchtxt.setFont(new Font("Serif", Font.PLAIN, 18));
+searchtxt.setBounds(440, 89, 245, 35);
+frmEmployeeManagementSystem.getContentPane().add(searchtxt);
+
+// Search button
+JButton searchbtn = new JButton("SEARCH");
+searchbtn.setBounds(695, 89, 115, 35);
+searchbtn.setBackground(new Color(100, 149, 237));
+searchbtn.setForeground(Color.WHITE);
+
+frmEmployeeManagementSystem.getContentPane().add(searchbtn);
+
+// Clear Search button
+JButton clearsearchbtn = new JButton("CLEAR");
+clearsearchbtn.setBounds(820, 89, 150, 35);
+
+frmEmployeeManagementSystem.getContentPane().add(clearsearchbtn);
+
+// Search button event
+searchbtn.addActionListener(new ActionListener() {
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        String keyword = searchtxt.getText().trim();
+
+        if (keyword.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                frmEmployeeManagementSystem,
+                "Please enter Employee ID or Name"
+            );
+            return;
+        }
+
+        ArrayList<Vector> results = op.searchEmployees(keyword);
+
+        dm.setRowCount(0);
+
+        for (Vector employee : results) {
+            dm.addRow(employee);
+        }
+
+        if (results.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                frmEmployeeManagementSystem,
+                "No matching employee found"
+            );
+        }
+    }
+});
+
+// Clear Search event
+clearsearchbtn.addActionListener(new ActionListener() {
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        searchtxt.setText("");
+
+        // Reload all employees
+        update();
+    }
+});
+
+// Existing employee table
+scrollbar = new JScrollPane(table);
+scrollbar.setBounds(440, 135, 531, 494);
+
+frmEmployeeManagementSystem.getContentPane().add(scrollbar);
 		scrollbar.setBackground(new Color(230, 230, 250));
 		scrollbar.setBorder(new LineBorder(Color.black, 2, true));
 		frmEmployeeManagementSystem.getContentPane().add(scrollbar);
@@ -384,11 +454,59 @@ public class Window {
 	}
 
 	private boolean validate() {
-		if (fnametxt.getText().isBlank() || lnametxt.getText().isBlank() || addresstxt.getText().isBlank()
-				|| mnametxt.getText().isBlank() || salarytxt.getText().isBlank()) {
 
-			return false;
-		}
-		return true;
-	}
+    String firstName = fnametxt.getText().trim();
+    String middleName = mnametxt.getText().trim();
+    String lastName = lnametxt.getText().trim();
+    String address = addresstxt.getText().trim();
+    String salaryText = salarytxt.getText().trim();
+
+    // Check required fields
+    if (firstName.isEmpty() || lastName.isEmpty()
+            || address.isEmpty() || salaryText.isEmpty()) {
+
+        JOptionPane.showMessageDialog(
+            frmEmployeeManagementSystem,
+            "Please fill all required fields."
+        );
+        return false;
+    }
+
+    // Validate names
+    String namePattern = "^[\\p{L}][\\p{L} .'-]*$";
+
+    if (!firstName.matches(namePattern)
+            || !lastName.matches(namePattern)
+            || (!middleName.isEmpty() && !middleName.matches(namePattern))) {
+
+        JOptionPane.showMessageDialog(
+            frmEmployeeManagementSystem,
+            "Names should contain only letters, spaces, hyphens or apostrophes."
+        );
+        return false;
+    }
+
+    // Validate salary
+    try {
+        int salary = Integer.parseInt(salaryText);
+
+        if (salary <= 0) {
+            JOptionPane.showMessageDialog(
+                frmEmployeeManagementSystem,
+                "Salary must be greater than zero."
+            );
+            return false;
+        }
+
+    } catch (NumberFormatException e) {
+
+        JOptionPane.showMessageDialog(
+            frmEmployeeManagementSystem,
+            "Please enter a valid whole-number salary."
+        );
+        return false;
+    }
+
+    return true;
+}
 }

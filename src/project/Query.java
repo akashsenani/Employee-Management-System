@@ -14,4 +14,13 @@ public class Query {
 	protected final static String INSERTEM = "insert into employeedetails values (emid(),?,?,?,?,?,?,?);";
 	protected final static String DELETEEM = "delete from employeedetails where id=?;";
 	protected final static String UPDATEEM = "update employeedetails set fname=?,mname=?,lname=?,age=?,salary=?,address=?,postid=? where id=?;";
+	protected final static String SEARCH =
+    "select e.id,e.fname,e.mname,e.lname,e.age,e.address,e.salary,p.postname "
+    + "from employeedetails e "
+    + "join postdetails p on e.postid=p.id "
+    + "where CAST(e.id AS CHAR)=? "
+    + "OR LOWER(e.fname) LIKE LOWER(?) "
+    + "OR LOWER(e.mname) LIKE LOWER(?) "
+    + "OR LOWER(e.lname) LIKE LOWER(?) "
+    + "order by e.id;";
 }

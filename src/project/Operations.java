@@ -112,4 +112,46 @@ public class Operations {
 			return false;
 		}
 	}
+
+	public ArrayList<Vector> searchEmployees(String keyword) {
+
+    ArrayList<Vector> employees = new ArrayList<>();
+
+    String searchValue = "%" + keyword.trim() + "%";
+
+    try {
+        Connection c = CreateConnection.createc();
+
+        PreparedStatement st = c.prepareStatement(Query.SEARCH);
+
+        st.setString(1, keyword.trim());
+        st.setString(2, searchValue);
+        st.setString(3, searchValue);
+        st.setString(4, searchValue);
+
+        ResultSet rs = st.executeQuery();
+
+        while (rs.next()) {
+
+            Vector employee = new Vector();
+
+            employee.add(rs.getString(1));
+            employee.add(rs.getString(2));
+            employee.add(rs.getString(3));
+            employee.add(rs.getString(4));
+            employee.add(rs.getInt(5));
+            employee.add(rs.getString(6));
+            employee.add(rs.getInt(7));
+            employee.add(rs.getString(8));
+
+            employees.add(employee);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return employees;
+	}
+
 }
